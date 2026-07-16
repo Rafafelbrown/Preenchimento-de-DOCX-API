@@ -1,0 +1,12 @@
+services:
+  docx-filler-api:
+    build: .
+    image: docx-filler-api:latest
+    container_name: docx-filler-api
+    ports:
+      - "8000:8000"
+    environment:
+      - MAX_FILE_SIZE_MB=20
+      - CORS_ORIGINS=*
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
